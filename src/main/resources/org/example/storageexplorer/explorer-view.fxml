@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="0" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.storageexplorer.controller.ExplorerController">
+
+    <!-- Шапка -->
+    <HBox style="-fx-background-color: #1565C0; -fx-padding: 10 14 10 14;">
+        <Label text="Storage Explorer"
+               style="-fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <!-- Основная область -->
+    <HBox spacing="12" VBox.vgrow="ALWAYS">
+        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+        <!-- Левая панель: дерево хранилища -->
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Дерево хранилища"
+                   style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1565C0;"/>
+            <TreeView fx:id="fsTree" VBox.vgrow="ALWAYS" prefWidth="420"
+                      style="-fx-font-size: 13; -fx-border-color: #90CAF9; -fx-border-radius: 4;"/>
+            <Label fx:id="totalSizeLabel" text="Суммарный объём: 0 B"
+                   style="-fx-font-weight: bold; -fx-text-fill: #1565C0;"/>
+        </VBox>
+
+        <!-- Правая панель: управление -->
+        <VBox spacing="10" prefWidth="290">
+
+            <!-- Форма добавления -->
+            <TitledPane text="Новая запись" expanded="true" collapsible="false"
+                        style="-fx-font-weight: bold;">
+                <VBox spacing="8">
+                    <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+
+                    <!-- Тип записи -->
+                    <HBox spacing="14" alignment="CENTER_LEFT">
+                        <Label text="Тип:" prefWidth="70"/>
+                        <fx:define>
+                            <ToggleGroup fx:id="itemTypeGroup"/>
+                        </fx:define>
+                        <RadioButton fx:id="fileOption" text="Документ"
+                                     toggleGroup="$itemTypeGroup" selected="true"/>
+                        <RadioButton fx:id="folderOption" text="Каталог"
+                                     toggleGroup="$itemTypeGroup"/>
+                    </HBox>
+
+                    <!-- Имя -->
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Имя:" prefWidth="70"/>
+                        <TextField fx:id="nameInput" HBox.hgrow="ALWAYS"
+                                   promptText="Введите имя записи"/>
+                    </HBox>
+
+                    <!-- Размер (только для документов) -->
+                    <HBox fx:id="sizeRow" spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Размер:" prefWidth="70"/>
+                        <TextField fx:id="sizeInput" HBox.hgrow="ALWAYS"
+                                   promptText="Байт (напр. 4096)"/>
+                    </HBox>
+
+                    <Button fx:id="addBtn" text="Добавить запись" onAction="#handleInsert"
+                            maxWidth="Infinity"
+                            style="-fx-base: #1565C0; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </VBox>
+            </TitledPane>
+
+            <!-- Удаление -->
+            <Button fx:id="deleteBtn" text="Удалить выбранное" onAction="#handleEject"
+                    maxWidth="Infinity"
+                    style="-fx-base: #b71c1c; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+            <!-- Журнал событий -->
+            <VBox spacing="4" VBox.vgrow="ALWAYS">
+                <Label text="Журнал событий"
+                       style="-fx-font-weight: bold; -fx-text-fill: #37474F;"/>
+                <TextArea fx:id="logOutput" editable="false" VBox.vgrow="ALWAYS"
+                          style="-fx-font-family: monospace; -fx-font-size: 11;
+                                 -fx-border-color: #B0BEC5; -fx-border-radius: 4;"/>
+            </VBox>
+
+        </VBox>
+    </HBox>
+</VBox>
